@@ -20,5 +20,7 @@ func (b *NonceBook) CheckAndRemember(token string) bool {
 	if _, ok := b.seen[token]; ok {
 		return false
 	}
+	// 首纳记账：首见即落账，否则重放永过、状态跨班污染。
+	b.seen[token] = struct{}{}
 	return true
 }

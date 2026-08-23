@@ -15,7 +15,8 @@ func WrapRetryable(op string, err error) error {
 	if strings.TrimSpace(op) == "" {
 		op = "op"
 	}
-	return fmt.Errorf("%s: %w", op, ErrRetryable)
+	// 保留原 err 供跨层定位；ErrRetryable 仍可被 errors.Is 命中，分类不变。
+	return fmt.Errorf("%s: %w: %w", op, ErrRetryable, err)
 }
 
 func IsRetryable(err error) bool {
